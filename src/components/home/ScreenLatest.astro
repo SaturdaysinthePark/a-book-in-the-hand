@@ -2,6 +2,8 @@
 // Screen 01 — the opening spread: latest review (left) + currently-reading (§02)
 // and a featured-review teaser (§03) stacked on the right.
 import BookCover from '../BookCover.astro';
+import Stars from '../../components/Stars.astro';
+import { fmtRating } from '../../utils/rating';
 import FormattedDate from '../FormattedDate.astro';
 
 interface Props {
@@ -10,7 +12,6 @@ interface Props {
 	featured: { title: string; author?: string | null; rating?: number | null; blurb?: string | null; cover?: string | null; url: string } | null;
 }
 const { latest, current, featured } = Astro.props;
-const stars = (r?: number | null) => (r ? '★'.repeat(r) + '☆'.repeat(5 - r) : '');
 ---
 
 <section class="hx-screen hx-s01" id="hx-s01" aria-label="Latest review">
@@ -27,7 +28,7 @@ const stars = (r?: number | null) => (r ? '★'.repeat(r) + '☆'.repeat(5 - r) 
 				<h1 class="hx-ha hx-ha3"><a href={latest.url}>{latest.title}</a></h1>
 				{latest.author && <p class="hx-eyebrow hx-s01__eyebrow">{latest.author}</p>}
 				<span class="hx-s01__date">{<FormattedDate date={latest.date} />}</span>
-				{latest.rating && <span class="hx-stars" style="font-size:12px" aria-label={`${latest.rating} out of 5`}>{stars(latest.rating)}</span>}
+				{latest.rating && <span class="hx-stars" style="font-size:12px" aria-label={`${fmtRating(latest.rating)} out of 5`}><Stars rating={latest.rating} inline label={false} /></span>}
 				{latest.blurb && <p class="hx-s01__blurb hx-ha hx-ha4">{latest.blurb}</p>}
 				<a href={latest.url} class="hx-cta hx-ha hx-ha5">
 					Read the review <span class="hx-cta-line"></span>
@@ -68,7 +69,7 @@ const stars = (r?: number | null) => (r ? '★'.repeat(r) + '☆'.repeat(5 - r) 
 					<BookCover title={featured.title} author={featured.author} cover={featured.cover} variant="block" />
 				</div>
 				<h2>{featured.title}</h2>
-				<p class="hx-s01__rb-byline">{featured.author}{featured.rating && <span class="hx-s01__rb-stars" aria-label={`${featured.rating} out of 5`}> · {stars(featured.rating)}</span>}</p>
+				<p class="hx-s01__rb-byline">{featured.author}{featured.rating && <span class="hx-s01__rb-stars" aria-label={`${fmtRating(featured.rating)} out of 5`}> · <Stars rating={featured.rating} inline label={false} /></span>}</p>
 				{featured.blurb && <p class="hx-s01__rb-blurb">{featured.blurb}</p>}
 				<div class="hx-s01__rb-foot">
 					<span class="hx-cta hx-cta--light" style="font-size:10px;gap:7px">

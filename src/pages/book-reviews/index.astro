@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { buildShelf } from '../../utils/shelf';
 import { getCoverColor as cc } from '../../utils/blog';
 import PageMasthead from '../../components/PageMasthead.astro';
+import Stars from '../../components/Stars.astro';
 
 // Live reviews join the Goodreads shelf (src/data/shelf.json) to produce one
 // card per book read: reviewed → clickable, otherwise "review coming soon".
@@ -285,15 +286,7 @@ cards.forEach(c => { const y = String(c.year); yearCounts[y] = (yearCounts[y] ||
 											<div class="rc-meta">
 												{card.author && <span class="rc-author">{card.author}</span>}
 												<h3>{card.title}</h3>
-												{card.rating && (
-													<span class="rating">
-														{Array.from({ length: 5 }, (_, i) => (
-															<svg class="star" viewBox="0 0 16 16" fill={i < card.rating! ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.2">
-																<path d="M8 1.5l2 4.5 4.8.4-3.6 3.2 1.1 4.8L8 11.9 3.7 14.4l1.1-4.8L1.2 6.4 6 6z" stroke-linejoin="round" stroke-linecap="round"/>
-															</svg>
-														))}
-													</span>
-												)}
+												{card.rating && <Stars rating={card.rating} />}
 												{card.blurb && (
 													<p class="rc-blurb">{card.blurb}</p>
 												)}
@@ -345,15 +338,7 @@ cards.forEach(c => { const y = String(c.year); yearCounts[y] = (yearCounts[y] ||
 												{card.author && <div class="lst-author">{card.author}</div>}
 											</div>
 											<div class="lst-meta">
-												{card.rating && (
-													<span class="rating">
-														{Array.from({ length: 5 }, (_, i) => (
-															<svg class="star" viewBox="0 0 16 16" fill={i < card.rating! ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.2">
-																<path d="M8 1.5l2 4.5 4.8.4-3.6 3.2 1.1 4.8L8 11.9 3.7 14.4l1.1-4.8L1.2 6.4 6 6z" stroke-linejoin="round" stroke-linecap="round"/>
-															</svg>
-														))}
-													</span>
-												)}
+												{card.rating && <Stars rating={card.rating} />}
 												{!card.reviewed && <span class="cs-pill">Coming soon</span>}
 												<FormattedDate date={new Date(card.dateRead)} />
 												{card.readCount > 1 && <span class="rc-reread">Read {card.readCount}×</span>}
@@ -528,13 +513,21 @@ document.addEventListener('DOMContentLoaded', () => {
 	let railMode: 'year' | 'alpha' | 'rating' = 'year';
 	const TICK_LABEL = { year: '§ Year', alpha: '§ A–Z', rating: '§ Rating' };
 
+	// Rail/pill star row: whole stars only. The rail groups by whole-star bucket (3.25–3.75
+	// all sit under 3), so it never needs a partial star; cards themselves show quarters.
+	function paintStars(row: Element, rating: number) {
+		row.querySelectorAll<SVGElement>('.yr-star').forEach((star, i) => {
+			star.classList.toggle('filled', i < rating);
+		});
+	}
+
 	// Group key for the current card under whichever dimension railMode tracks.
 	function groupKeyOf(card: HTMLElement): string {
 		if (railMode === 'alpha') {
 			const ch = (card.dataset.title || '').charAt(0).toUpperCase();
 			return ch >= 'A' && ch <= 'Z' ? ch : '#';
 		}
-		if (railMode === 'rating') return card.dataset.rating || '0';
+		if (railMode === 'rating') return String(Math.floor(parseFloat(card.dataset.rating || '0')) || 0);
 		return card.dataset.year || '';
 	}
 
@@ -650,20 +643,14 @@ document.addEventListener('DOMContentLoaded', () => {
 					ch.classList.toggle('is-current', ch.dataset.ch === cur.key);
 				});
 			} else if (railMode === 'rating' && yrRating) {
-				const r = parseInt(cur.key, 10) || 0;
-				yrRating.querySelectorAll<SVGElement>('.yr-star').forEach((star, i) => {
-					star.classList.toggle('filled', i < r);
-				});
+				paintStars(yrRating, parseFloat(cur.key) || 0);
 			}
 		} else if (!isDesktop) {
 			yearPill?.classList.remove('mode-year', 'mode-alpha', 'mode-rating');
 			yearPill?.classList.add(modeClass);
 			if (yearPillMeta) yearPillMeta.textContent = meta;
 			if (railMode === 'rating') {
-				const r = parseInt(cur.key, 10) || 0;
-				yearPillStars?.querySelectorAll<SVGElement>('.yr-star').forEach((star, i) => {
-					star.classList.toggle('filled', i < r);
-				});
+				if (yearPillStars) paintStars(yearPillStars, parseFloat(cur.key) || 0);
 			} else if (yearPillYear) {
 				yearPillYear.textContent = cur.key;
 			}
@@ -695,7 +682,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			items.sort((a, b) => {
 				if (activeSort === 'date-desc') return (b.dataset.date || '').localeCompare(a.dataset.date || '');
 				if (activeSort === 'date-asc')  return (a.dataset.date || '').localeCompare(b.dataset.date || '');
-				if (activeSort === 'rating')    return parseInt(b.dataset.rating || '0') - parseInt(a.dataset.rating || '0');
+				if (activeSort === 'rating')    return parseFloat(b.dataset.rating || '0') - parseFloat(a.dataset.rating || '0');
 				if (activeSort === 'title')     return (a.dataset.title || '').localeCompare(b.dataset.title || '');
 				return 0;
 			});

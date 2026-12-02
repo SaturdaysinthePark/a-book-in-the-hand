@@ -374,6 +374,9 @@ main { animation: fadeIn 0.35s ease-out; flex: 1; }
   letter-spacing: 0;
 }
 .rating .star { width: 13px; height: 13px; }
+/* Inline stars (Stars.astro `inline`): em-sized so they sit in text like the old ★ glyphs. */
+.stars-inline { display: inline-flex; gap: .12em; align-items: center; vertical-align: -0.12em; letter-spacing: 0; }
+.stars-inline .star { width: 1em; height: 1em; }
 
 @keyframes starpop {
   from { opacity: 0; transform: translateY(2px) scale(0.6); }

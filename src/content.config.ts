@@ -16,7 +16,7 @@ const blog = defineCollection({
 		bookTitle: z.string().optional(),
 		author: z.string().optional(),
 		genre: z.string().optional(),
-		rating: z.number().min(1).max(5).optional(),
+		rating: z.number().min(1).max(5).multipleOf(0.25).optional(), // quarter steps: x, x.25, x.5, x.75
 		readingTime: z.number().optional(), // in minutes
 		purchaseLink: z.string().optional(),
 		// Additional metadata
@@ -44,7 +44,7 @@ const blog = defineCollection({
 			blurb: z.string().optional(),
 			pull: z.string().optional(),         // short pull-quote
 			reviewUrl: z.string().optional(),
-			rating: z.number().min(1).max(5).optional(),
+			rating: z.number().min(1).max(5).multipleOf(0.25).optional(), // quarter steps: x, x.25, x.5, x.75
 		})).optional(),
 	}),
 });

@@ -4,6 +4,8 @@
 // pull-quote). Cells are NOT a single link — the title and each cover link to their
 // own post, so a reader can jump straight to any book.
 import BookCover from '../BookCover.astro';
+import Stars from '../../components/Stars.astro';
+import { fmtRating } from '../../utils/rating';
 
 interface Pick { title: string; author?: string | null; cover?: string | null; url?: string | null; }
 interface Props { cells: any[]; }
@@ -15,7 +17,6 @@ const POS = [
 	{ cls: 'hx-cell--rust',  num: '07' },
 	{ cls: 'hx-cell--dark',  num: '08' },
 ];
-const stars = (r?: number | null) => (r ? '★'.repeat(r) + '☆'.repeat(5 - r) : '');
 const arrow = `<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6.5 2.5l4 3.5-4 3.5"/></svg>`;
 const shown = cells.slice(0, 4);
 ---
@@ -31,7 +32,7 @@ const shown = cells.slice(0, 4);
 					<div class="hx-cell__head">
 						{cell.kicker && <p class="hx-cell__kicker">{cell.kicker}</p>}
 						<h2><a href={cell.href}>{b.title}</a></h2>
-						<p class="hx-cell__byline">{b.author}{b.rating && <span class="hx-cell__stars"> · {stars(b.rating)}</span>}</p>
+						<p class="hx-cell__byline">{b.author}{b.rating && <span class="hx-cell__stars" aria-label={`${fmtRating(b.rating)} out of 5`}> · <Stars rating={b.rating} inline label={false} /></span>}</p>
 					</div>
 					<div class="hx-cell__review">
 						<a href={cell.href} class="hx-cell__review-cover" aria-label={b.title}><BookCover title={b.title} author={b.author} cover={b.cover} /></a>

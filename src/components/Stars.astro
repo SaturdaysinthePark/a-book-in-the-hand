@@ -1,0 +1,34 @@
+---
+// Stars.astro — five stars with quarter-step fill (3.75 = three full + a three-quarter star).
+//   <Stars rating={r} />          → the boxed `.rating` row (review sidebar, shelf cards)
+//   <Stars rating={r} inline />   → em-sized stars for inline text (home, lists); parent sets color/size
+import { starFills, starClipWidth, fmtRating, STAR_PATH } from '../utils/rating';
+
+interface Props {
+	rating: number;
+	inline?: boolean;
+	class?: string;
+	/** Add role="img" + aria-label. Turn off when the parent already carries the label. */
+	label?: boolean;
+}
+const { rating, inline = false, class: extra = '', label = true } = Astro.props;
+const fills = starFills(rating);
+---
+<span
+	class:list={[inline ? 'stars-inline' : 'rating', extra]}
+	role={label ? 'img' : undefined}
+	aria-label={label ? `${fmtRating(rating)} out of 5` : undefined}
+	aria-hidden={label ? undefined : 'true'}
+>
+	{fills.map((f) => (
+		<svg class="star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+			{f >= 1 && <path d={STAR_PATH} fill="currentColor" stroke-linejoin="round" stroke-linecap="round" />}
+			{f > 0 && f < 1 && (
+				<svg x="0" y="0" width={starClipWidth(f)} height="16" viewBox="0 0 16 16" preserveAspectRatio="xMinYMin slice">
+					<path d={STAR_PATH} fill="currentColor" stroke="none" />
+				</svg>
+			)}
+			{f < 1 && <path d={STAR_PATH} stroke-linejoin="round" stroke-linecap="round" />}
+		</svg>
+	))}
+</span>

@@ -290,7 +290,7 @@ async function main() {
 				title: String(r['Title'] || '').trim(),
 				author: String(r['Author'] || '').trim(),
 				isbn13: cleanIsbn(r['ISBN13']) || cleanIsbn(r['ISBN']) || null,
-				rating: parseInt(String(r['My Rating'] || '0'), 10) || null,
+				rating: (() => { const n = parseFloat(String(r['My Rating'] || '0')); return n > 0 ? Math.round(n * 4) / 4 : null; })(), // quarter steps
 				dateRead: date,
 				readCount: parseInt(String(r['Read Count'] || '1'), 10) || 1,
 				readYears: (() => {

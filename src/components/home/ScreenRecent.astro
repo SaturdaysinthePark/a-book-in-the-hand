@@ -1,11 +1,12 @@
 ---
 // Screen 02 (§04) — Recent reading: two rows that counter-scroll under .fx-on.
 import BookCover from '../BookCover.astro';
+import Stars from '../../components/Stars.astro';
+import { fmtRating } from '../../utils/rating';
 
 interface Book { title: string; author?: string | null; rating?: number | null; cover?: string | null; url?: string; }
 interface Props { row1: Book[]; row2: Book[]; allReviewsUrl: string; }
 const { row1, row2, allReviewsUrl } = Astro.props;
-const stars = (r?: number | null) => (r ? '★'.repeat(r) + '☆'.repeat(5 - r) : '');
 ---
 
 <section class="hx-screen hx-s02" id="hx-s02" aria-label="Recent reading">
@@ -28,7 +29,7 @@ const stars = (r?: number | null) => (r ? '★'.repeat(r) + '☆'.repeat(5 - r) 
 						<div class="hx-book__meta">
 							<span class="hx-book__author">{b.author}</span>
 							<span class="hx-book__title">{b.title}</span>
-							{b.rating && <span class="hx-book__stars" aria-label={`${b.rating} out of 5`}>{stars(b.rating)}</span>}
+							{b.rating && <span class="hx-book__stars" aria-label={`${fmtRating(b.rating)} out of 5`}><Stars rating={b.rating} inline label={false} /></span>}
 						</div>
 					</a>
 				))}
@@ -46,7 +47,7 @@ const stars = (r?: number | null) => (r ? '★'.repeat(r) + '☆'.repeat(5 - r) 
 						<div class="hx-book__meta">
 							<span class="hx-book__author">{b.author}</span>
 							<span class="hx-book__title">{b.title}</span>
-							{b.rating && <span class="hx-book__stars" aria-label={`${b.rating} out of 5`}>{stars(b.rating)}</span>}
+							{b.rating && <span class="hx-book__stars" aria-label={`${fmtRating(b.rating)} out of 5`}><Stars rating={b.rating} inline label={false} /></span>}
 						</div>
 					</a>
 				))}
