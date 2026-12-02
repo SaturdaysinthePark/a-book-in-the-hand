@@ -77,7 +77,7 @@ function parsePost(path) {
 		goodreadsId,
 		title: field('bookTitle') || field('title'),
 		author: field('author'),
-		rating: parseInt(field('rating'), 10) || null,
+		rating: parseFloat(field('rating')) || null,
 		pubDate: field('pubDate'),
 		body,
 	};
@@ -250,9 +250,21 @@ function bodyToHtml(body, postUrl) {
 		return blockToParagraphs(lines);
 	});
 	html.push(footerHtml(postUrl));
-	// Join with NO newlines: Goodreads converts raw newlines to <br> on top of
-	// rendering the tags, which doubles the spacing between paragraphs.
-	return html.join('');
+	// Goodreads renders <p> with no margin, so paragraphs would run together.
+	// Unwrap <p> and separate paragraphs with <br><br>. Blockquotes are block
+	// elements with their own spacing: nothing before one, a single <br> after.
+	// Join with NO newlines: Goodreads also converts raw newlines to <br>.
+	let out = '';
+	let prev = null;
+	for (const h of html) {
+		const isQuote = h.startsWith('<blockquote>');
+		const piece = isQuote ? h : h.replace(/^<p>/, '').replace(/<\/p>$/, '');
+		if (prev === 'text') out += isQuote ? '' : '<br><br>';
+		else if (prev === 'quote') out += '<br>';
+		out += piece;
+		prev = isQuote ? 'quote' : 'text';
+	}
+	return out;
 }
 
 // ── Write output ─────────────────────────────────────────────────────────────
