@@ -135,7 +135,7 @@ const ratingChanges = []; // existing rows whose Goodreads rating changed since 
 
 // Goodreads is authoritative for the star rating. Normalise both sides the same
 // way build-shelf.mjs does, so "unrated" (blank / 0) compares equal on both.
-const toRating = (v) => parseInt(String(v ?? '0'), 10) || 0;
+const toRating = (v) => { const n = parseFloat(String(v ?? '0')); return n > 0 ? Math.round(n * 4) / 4 : 0; }; // quarter steps
 
 for (const csvRow of relevant) {
 	const id = String(csvRow['Book Id'] || '').trim();

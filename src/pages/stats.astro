@@ -252,7 +252,7 @@ const initialTimeline = barsSVG(s.timeline.year.books, {
 
 						<div class="chart-card span-2">
 							<p class="chart-title">How I rate</p>
-							<p class="chart-sub">Distribution of {fmt(s.ratings.reduce((a, r) => a + r.value, 0))} star ratings</p>
+							<p class="chart-sub">Distribution of {fmt(s.ratings.reduce((a, r) => a + r.value, 0))} star ratings · quarter stars rounded to the nearest</p>
 							<div class="rating-holder" id="chart-rating" set:html={ssr['chart-rating']} />
 						</div>
 					</div>

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
+import Stars from '../components/Stars.astro';
 
 // Internal preview tool only — never built for production, never indexable.
 if (!import.meta.env.DEV) {
@@ -49,9 +50,7 @@ const draftPosts = (await getCollection('blog', ({ data }) => data.status === 'd
 									<p class="author">by {post.data.author}</p>
 								)}
 								{post.data.rating && (
-									<div class="rating">
-										{'★'.repeat(post.data.rating)}{'☆'.repeat(5 - post.data.rating)}
-									</div>
+									<Stars rating={post.data.rating} class="draft-rating" />
 								)}
 								<div class="post-date">
 									<FormattedDate date={post.data.pubDate} />

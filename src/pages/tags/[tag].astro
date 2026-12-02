@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import FormattedDate from '../../components/FormattedDate.astro';
 import PageMasthead from '../../components/PageMasthead.astro';
+import Stars from '../../components/Stars.astro';
 import { getBlogUrl, tagsForPost } from '../../utils/blog';
 
 export async function getStaticPaths() {
@@ -85,9 +86,7 @@ const originalTag = tag.replace(/-/g, ' ');
 								<div class="post-meta">
 									<FormattedDate date={post.data.pubDate} />
 									{post.data.rating && (
-										<div class="rating">
-											{'★'.repeat(post.data.rating)}{'☆'.repeat(5 - post.data.rating)}
-										</div>
+										<Stars rating={post.data.rating} class="tag-rating" />
 									)}
 								</div>
 							</div>

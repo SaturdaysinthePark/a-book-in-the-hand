@@ -8,7 +8,7 @@ pubDate: [YYYY-MM-DD]
 bookTitle: '[EXACT BOOK TITLE]'
 author: '[AUTHOR NAME]'
 genre: '[PRIMARY GENRE - be consistent]'
-rating: [1-5]
+rating: [1-5, quarter steps: 4, 4.25, 4.5, 4.75; never 4.00]
 readingTime: [ESTIMATED MINUTES TO READ REVIEW]
 purchaseLink: '[BOOKSHOP.ORG OR AMAZON LINK]'
 tags: ['[TAG1]', '[TAG2]', '[TAG3]', '[TAG4]', '[TAG5]']

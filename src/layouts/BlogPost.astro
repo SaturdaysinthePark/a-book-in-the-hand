@@ -10,6 +10,8 @@ import BookCover from '../components/BookCover.astro';
 import SeriesNav from '../components/SeriesNav.astro';
 import RelatedByAuthor from '../components/RelatedByAuthor.astro';
 import RelatedByGenre from '../components/RelatedByGenre.astro';
+import Stars from '../components/Stars.astro';
+import { fmtRating } from '../utils/rating';
 
 type Props = CollectionEntry<'blog'>['data'] & { ogImage?: string; body?: string; genres?: string[]; postId?: string };
 
@@ -82,13 +84,9 @@ const cleanIsbn = (() => {
 	return d.length === 10 || d.length === 13 ? d : '';
 })();
 const pageDesc = postType === 'review' && rating
-	? `${description} Rating: ${rating}/5 stars.`
+	? `${description} Rating: ${fmtRating(rating)}/5 stars.`
 	: description;
 
-// Star rendering helper
-function stars(n: number) {
-	return Array.from({ length: 5 }, (_, i) => i < n ? '★' : '☆').join('');
-}
 ---
 
 <html lang="en">
@@ -163,15 +161,7 @@ function stars(n: number) {
 										by <a href={`/book-reviews?author=${encodeURIComponent(author)}`}>{author}</a>
 									</p>
 								)}
-								{rating && (
-									<span class="rating" aria-label={`${rating} out of 5`}>
-										{Array.from({ length: 5 }, (_, i) => (
-											<svg class="star" viewBox="0 0 16 16" fill={i < rating ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.2">
-												<path d="M8 1.5l2 4.5 4.8.4-3.6 3.2 1.1 4.8L8 11.9 3.7 14.4l1.1-4.8L1.2 6.4 6 6z" stroke-linejoin="round" stroke-linecap="round"/>
-											</svg>
-										))}
-									</span>
-								)}
+								{rating && <Stars rating={rating} />}
 								<div class="meta-list">
 									{publishYear && <div><span>Published</span><strong>{publishYear}</strong></div>}
 									{genres.length > 0 ? (
@@ -233,7 +223,7 @@ function stars(n: number) {
 												{pick.author && (
 													<div class="lp-author">
 														{pick.author}
-														{pick.rating && <> · {stars(pick.rating)}</>}
+														{pick.rating && <> · <Stars rating={pick.rating} inline /></>}
 													</div>
 												)}
 												{pick.meta && <div class="lp-pubmeta">{pick.meta}</div>}

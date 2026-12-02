@@ -102,12 +102,23 @@ const img = (src, w, ht, style = {}) => ({ type: 'img', props: { src, width: w, 
 
 // Star rating as an inline SVG (font-independent), filled rust — from card.ts.
 function starsDataUri(rating) {
-	const n = Math.max(0, Math.min(5, Math.round(rating)));
-	const star = (cx, filled) =>
-		`<path transform="translate(${cx},0)" d="M16 2.5l4.05 8.2 9.05 1.32-6.55 6.38 1.55 9.02L16 23.13 7.9 27.42l1.55-9.02L2.9 12.02l9.05-1.32z" fill="${filled ? C.accent2 : 'none'}" stroke="${C.accent2}" stroke-width="1.7" stroke-linejoin="round"/>`;
-	let body = '';
-	for (let i = 0; i < 5; i++) body += star(i * 40, i < n);
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${5 * 40}" height="32" viewBox="0 0 ${5 * 40} 32">${body}</svg>`;
+	const r = Math.max(0, Math.min(5, rating));
+	const D = 'M16 2.5l4.05 8.2 9.05 1.32-6.55 6.38 1.55 9.02L16 23.13 7.9 27.42l1.55-9.02L2.9 12.02l9.05-1.32z';
+	// Quarter-step fills: each star gets a clip that reveals `f` of its area (same mapping as src/utils/rating.ts, x2).
+	let defs = '', body = '';
+	for (let i = 0; i < 5; i++) {
+		const f = Math.max(0, Math.min(1, r - i));
+		const cx = i * 40;
+		const path = (fill, extra = '') =>
+			`<path transform="translate(${cx},0)" d="${D}" fill="${fill}" ${extra}/>`;
+		if (f >= 1) body += path(C.accent2);
+		else if (f > 0) {
+			defs += `<clipPath id="s${i}"><rect x="${cx}" y="0" width="${16 + (f - 0.5) * 14.4}" height="32"/></clipPath>`;
+			body += `<g clip-path="url(#s${i})">${path(C.accent2)}</g>`;
+		}
+		body += path('none', `stroke="${C.accent2}" stroke-width="1.7" stroke-linejoin="round"`);
+	}
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${5 * 40}" height="32" viewBox="0 0 ${5 * 40} 32"><defs>${defs}</defs>${body}</svg>`;
 	return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 

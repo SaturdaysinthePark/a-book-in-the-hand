@@ -224,7 +224,9 @@ export function computeStats(): Stats {
 	// ── Distributions ────────────────────────────────────────────────────────────
 	const ratingCount = [0, 0, 0, 0, 0]; // index 0 → 1★ … index 4 → 5★
 	for (const b of books) {
-		if (b.rating && b.rating >= 1 && b.rating <= 5) ratingCount[b.rating - 1] += 1;
+		// Quarter-star ratings (3.75 etc.) land in the nearest whole-star bucket; the
+		// per-genre averages below use the exact values.
+		if (b.rating && b.rating >= 1 && b.rating <= 5) ratingCount[Math.round(b.rating) - 1] += 1;
 	}
 	const ratings: Bars = ratingCount.map((value, i) => ({ label: String(i + 1), value }));
 
