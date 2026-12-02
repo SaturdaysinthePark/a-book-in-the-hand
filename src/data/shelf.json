@@ -1,5 +1,148 @@
 [
 	{
+		"goodreadsId": "228498337",
+		"title": "The Twelve Kingdoms Book 2 - Shadow of the Moon, Shadow of the Sea: Part 2 (Novel)",
+		"author": "Fuyumi Ono",
+		"isbn13": "9798893737790",
+		"rating": 4,
+		"dateRead": "2026-11-21",
+		"readCount": 1,
+		"readYears": [
+			2026
+		],
+		"pages": 290,
+		"originalPubYear": 1992,
+		"category": "fiction",
+		"subgenres": [
+			"fantasy"
+		],
+		"gender": "female",
+		"classic": false,
+		"country": "Japan",
+		"language": "Japanese",
+		"coverUrl": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1747849866i/228498337.jpg"
+	},
+	{
+		"goodreadsId": "221806235",
+		"title": "The Twelve Kingdoms Book 1 - Shadow of the Moon, Shadow of the Sea: Part 1 (Novel)",
+		"author": "Fuyumi Ono",
+		"isbn13": "9798893734461",
+		"rating": 3.75,
+		"dateRead": "2026-11-16",
+		"readCount": 1,
+		"readYears": [
+			2026
+		],
+		"pages": 298,
+		"originalPubYear": 1992,
+		"category": "fiction",
+		"subgenres": [
+			"fantasy"
+		],
+		"gender": "female",
+		"classic": false,
+		"country": "Japan",
+		"language": "Japanese",
+		"coverUrl": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762148210i/221806235.jpg"
+	},
+	{
+		"goodreadsId": "762476",
+		"title": "Kokoro",
+		"author": "Natsume Sōseki",
+		"isbn13": "9780895267153",
+		"rating": 3.5,
+		"dateRead": "2026-11-13",
+		"readCount": 1,
+		"readYears": [
+			2026
+		],
+		"pages": 256,
+		"originalPubYear": 1914,
+		"category": "fiction",
+		"subgenres": [
+			"literary fiction",
+			"classics"
+		],
+		"gender": "male",
+		"classic": true,
+		"country": "Japan",
+		"language": "Japanese",
+		"coverUrl": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1327991553i/762476.jpg"
+	},
+	{
+		"goodreadsId": "34449",
+		"title": "The Makioka Sisters",
+		"author": "Jun'ichirō Tanizaki",
+		"isbn13": "9780679761648",
+		"rating": 4.25,
+		"dateRead": "2026-11-06",
+		"readCount": 1,
+		"readYears": [
+			2026
+		],
+		"pages": 530,
+		"originalPubYear": 1948,
+		"category": "fiction",
+		"subgenres": [
+			"literary fiction",
+			"classics"
+		],
+		"gender": "male",
+		"classic": true,
+		"country": "Japan",
+		"language": "Japanese",
+		"coverUrl": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1637632255i/34449.jpg"
+	},
+	{
+		"goodreadsId": "34473",
+		"title": "In Praise of Shadows",
+		"author": "Jun'ichirō Tanizaki",
+		"isbn13": null,
+		"rating": 3.75,
+		"dateRead": "2026-10-19",
+		"readCount": 1,
+		"readYears": [
+			2026
+		],
+		"pages": 56,
+		"originalPubYear": 1933,
+		"category": "nonfiction",
+		"subgenres": [
+			"essays",
+			"art",
+			"philosophy",
+			"classics"
+		],
+		"gender": "male",
+		"classic": true,
+		"country": "Japan",
+		"language": "Japanese",
+		"coverUrl": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1764144391i/34473.jpg"
+	},
+	{
+		"goodreadsId": "245957901",
+		"title": "American Hagwon",
+		"author": "Min Jin Lee",
+		"isbn13": "9781538752043",
+		"rating": 3.25,
+		"dateRead": "2026-10-16",
+		"readCount": 1,
+		"readYears": [
+			2026
+		],
+		"pages": 656,
+		"originalPubYear": 2026,
+		"category": "fiction",
+		"subgenres": [
+			"literary fiction"
+		],
+		"gender": "female",
+		"classic": false,
+		"country": "South Korea",
+		"language": "English",
+		"coverUrl": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1771958472i/245886309.jpg"
+	},
+	{
 		"goodreadsId": "231127410",
 		"title": "Alexander: God, King, Man",
 		"author": "Edmund  Richardson",
