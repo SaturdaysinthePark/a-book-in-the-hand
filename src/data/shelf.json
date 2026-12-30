@@ -1,5 +1,54 @@
 [
 	{
+		"goodreadsId": "13456414",
+		"title": "A Short Stay in Hell",
+		"author": "Steven L. Peck",
+		"isbn13": "9780983748427",
+		"rating": 4,
+		"dateRead": "2026-12-22",
+		"readCount": 1,
+		"readYears": [
+			2026
+		],
+		"pages": 104,
+		"originalPubYear": 2011,
+		"category": "fiction",
+		"subgenres": [
+			"fantasy",
+			"philosophy",
+			"literary fiction"
+		],
+		"gender": "male",
+		"classic": false,
+		"country": "United States",
+		"language": "English",
+		"coverUrl": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1751978801i/13456414.jpg"
+	},
+	{
+		"goodreadsId": "920642",
+		"title": "Lonesome Dove (Lonesome Dove, #1)",
+		"author": "Larry McMurtry",
+		"isbn13": "9780671504205",
+		"rating": 5,
+		"dateRead": "2026-12-11",
+		"readCount": 1,
+		"readYears": [
+			2026
+		],
+		"pages": 843,
+		"originalPubYear": 1985,
+		"category": "fiction",
+		"subgenres": [
+			"historical fiction",
+			"adventure"
+		],
+		"gender": "male",
+		"classic": false,
+		"country": "United States",
+		"language": "English",
+		"coverUrl": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1795309246i/920642.jpg"
+	},
+	{
 		"goodreadsId": "228498337",
 		"title": "The Twelve Kingdoms Book 2 - Shadow of the Moon, Shadow of the Sea: Part 2 (Novel)",
 		"author": "Fuyumi Ono",
