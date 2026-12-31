@@ -13,7 +13,7 @@ tags: ['literary-fiction', 'classics', '2026']
 postType: 'review'
 ---
 
-My friend Umar recommended I read _The Makioka Sisters_ while I was visiting Japan. He didn't give me much of an explanation, so I took a chance seeing it was well loved. Instantly I felt that you can sort of look at this book as _Pride and Prejudice_ but set in Japan in the years leading up to the Second World War. Tanizaki brings a great cast of characters, from the sisters, the husbands, potential spouses, and more, everyone felt so alive.
+My friend Umar recommended I read _The Makioka Sisters_ while I was visiting Japan. He didn't give me much of an explanation, so I took a chance seeing that it is a well loved novel. Instantly I felt that you can sort of look at this book as _Pride and Prejudice_ but set in Japan from 1936 to 1941. Tanizaki brings a great cast of characters, from the sisters, the husbands, potential spouses, and more, everyone felt so alive.
 
 To set this up, there are four sisters: Tsuruko, Sachiko, Yukiko, and Taeko. The two eldest, Tsuruko and Sachiko, are married, the third, Yukiko, is being set up for marriage, and the youngest, Taeko, is waiting for Yukiko so that she can move her relationship along. A lot of the book is concerned with the two elder sisters, and their husbands, trying to get Yukiko set up with a husband in a suitable family.
 
