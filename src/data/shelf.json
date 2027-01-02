@@ -1,5 +1,29 @@
 [
 	{
+		"goodreadsId": "313982",
+		"title": "Neuromancer (Sprawl Trilogy, #1)",
+		"author": "William Gibson",
+		"isbn13": "9780441000685",
+		"rating": 3.25,
+		"dateRead": "2026-12-29",
+		"readCount": 1,
+		"readYears": [
+			2026
+		],
+		"pages": 271,
+		"originalPubYear": 1984,
+		"category": "fiction",
+		"subgenres": [
+			"science fiction",
+			"classics"
+		],
+		"gender": "male",
+		"classic": true,
+		"country": "United States",
+		"language": "English",
+		"coverUrl": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1316540914i/313982.jpg"
+	},
+	{
 		"goodreadsId": "13456414",
 		"title": "A Short Stay in Hell",
 		"author": "Steven L. Peck",
